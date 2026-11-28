@@ -1,0 +1,382 @@
+{
+  "drawDomain": "EQUBCHAIN:DRAW:V1",
+  "draw": [
+    {
+      "id": "V1",
+      "entropyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "circleHex": "1111111111111111111111111111111111111111111111111111111111111111",
+      "roundNumber": 1,
+      "eligibleMask": "1023",
+      "eligibleHex": "0x3ff",
+      "randomnessHex": "f5b923a74b4497e74468d44f19734213711fa73972120a308b5bf3beb4553531",
+      "seedU64Le": "16687882035962034677",
+      "n": 10,
+      "k": 7,
+      "winnerIndex": 7
+    },
+    {
+      "id": "V2",
+      "entropyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "circleHex": "1111111111111111111111111111111111111111111111111111111111111111",
+      "roundNumber": 2,
+      "eligibleMask": "1022",
+      "eligibleHex": "0x3fe",
+      "randomnessHex": "a33c1965bb4215f86dd3e1d020c81c1feb7b3309392e5440d3cdbdacd24302aa",
+      "seedU64Le": "17876267668539522211",
+      "n": 9,
+      "k": 4,
+      "winnerIndex": 5
+    },
+    {
+      "id": "V3",
+      "entropyHex": "abababababababababababababababababababababababababababababababab",
+      "circleHex": "2222222222222222222222222222222222222222222222222222222222222222",
+      "roundNumber": 5,
+      "eligibleMask": "660",
+      "eligibleHex": "0x294",
+      "randomnessHex": "87b18c65245cbc4dab6848f9e4597f9077a86236600ed3422c351c16786ab7a2",
+      "seedU64Le": "5601453347934351751",
+      "n": 4,
+      "k": 3,
+      "winnerIndex": 9
+    },
+    {
+      "id": "V4",
+      "entropyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "circleHex": "1111111111111111111111111111111111111111111111111111111111111111",
+      "roundNumber": 10,
+      "eligibleMask": "128",
+      "eligibleHex": "0x80",
+      "randomnessHex": "da574d5877a8d27e28165aea85d2b781efd61f97db26a45bf818f7212be9ad0f",
+      "seedU64Le": "9138551824424196058",
+      "n": 1,
+      "k": 0,
+      "winnerIndex": 7
+    },
+    {
+      "id": "V5",
+      "entropyHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "circleHex": "3333333333333333333333333333333333333333333333333333333333333333",
+      "roundNumber": 3,
+      "eligibleMask": "2147483649",
+      "eligibleHex": "0x80000001",
+      "randomnessHex": "df88b6a00202f371de70bccaa1ad5f75045a7d9ebc0132af740277cb80f1e353",
+      "seedU64Le": "8210908755936053471",
+      "n": 2,
+      "k": 1,
+      "winnerIndex": 31
+    },
+    {
+      "id": "V6",
+      "entropyHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "circleHex": "4444444444444444444444444444444444444444444444444444444444444444",
+      "roundNumber": 7,
+      "eligibleMask": "4294967295",
+      "eligibleHex": "0xffffffff",
+      "randomnessHex": "610636e03c947342249a07f6f0b45bf9040975e8a6b544d6c63ac50331421711",
+      "seedU64Le": "4788333818005554785",
+      "n": 32,
+      "k": 1,
+      "winnerIndex": 1
+    }
+  ],
+  "nthSetBit": [
+    {
+      "maskBin": "0b10110110",
+      "mask": 182,
+      "results": [
+        1,
+        2,
+        4,
+        5,
+        7
+      ]
+    }
+  ],
+  "safety": [
+    {
+      "n": 10,
+      "contribution": "20000000",
+      "bond": "0",
+      "pot": "200000000",
+      "maxExposure": "180000000",
+      "coveragePct": 0.0,
+      "missedCovered": 0,
+      "tier": "None",
+      "exposureByRound": [
+        "180000000",
+        "160000000",
+        "140000000",
+        "120000000",
+        "100000000",
+        "80000000",
+        "60000000",
+        "40000000",
+        "20000000",
+        "0"
+      ]
+    },
+    {
+      "n": 10,
+      "contribution": "20000000",
+      "bond": "40000000",
+      "pot": "200000000",
+      "maxExposure": "180000000",
+      "coveragePct": 22.2,
+      "missedCovered": 2,
+      "tier": "Moderate",
+      "exposureByRound": [
+        "180000000",
+        "160000000",
+        "140000000",
+        "120000000",
+        "100000000",
+        "80000000",
+        "60000000",
+        "40000000",
+        "20000000",
+        "0"
+      ]
+    },
+    {
+      "n": 10,
+      "contribution": "20000000",
+      "bond": "90000000",
+      "pot": "200000000",
+      "maxExposure": "180000000",
+      "coveragePct": 50.0,
+      "missedCovered": 4,
+      "tier": "Strong",
+      "exposureByRound": [
+        "180000000",
+        "160000000",
+        "140000000",
+        "120000000",
+        "100000000",
+        "80000000",
+        "60000000",
+        "40000000",
+        "20000000",
+        "0"
+      ]
+    },
+    {
+      "n": 3,
+      "contribution": "10000000",
+      "bond": "10000000",
+      "pot": "30000000",
+      "maxExposure": "20000000",
+      "coveragePct": 50.0,
+      "missedCovered": 1,
+      "tier": "Strong",
+      "exposureByRound": [
+        "20000000",
+        "10000000",
+        "0"
+      ]
+    },
+    {
+      "n": 5,
+      "contribution": "20000000",
+      "bond": "20000000",
+      "pot": "100000000",
+      "maxExposure": "80000000",
+      "coveragePct": 25.0,
+      "missedCovered": 1,
+      "tier": "Moderate",
+      "exposureByRound": [
+        "80000000",
+        "60000000",
+        "40000000",
+        "20000000",
+        "0"
+      ]
+    },
+    {
+      "n": 10,
+      "contribution": "20000000",
+      "bond": "10000000",
+      "pot": "200000000",
+      "maxExposure": "180000000",
+      "coveragePct": 5.5,
+      "missedCovered": 0,
+      "tier": "Light",
+      "exposureByRound": [
+        "180000000",
+        "160000000",
+        "140000000",
+        "120000000",
+        "100000000",
+        "80000000",
+        "60000000",
+        "40000000",
+        "20000000",
+        "0"
+      ]
+    },
+    {
+      "n": 2,
+      "contribution": "5000000",
+      "bond": "5000000",
+      "pot": "10000000",
+      "maxExposure": "5000000",
+      "coveragePct": 100.0,
+      "missedCovered": 1,
+      "tier": "Strong",
+      "exposureByRound": [
+        "5000000",
+        "0"
+      ]
+    },
+    {
+      "n": 11,
+      "contribution": "10000000",
+      "bond": "20000000",
+      "pot": "110000000",
+      "maxExposure": "100000000",
+      "coveragePct": 20.0,
+      "missedCovered": 2,
+      "tier": "Moderate",
+      "exposureByRound": [
+        "100000000",
+        "90000000",
+        "80000000",
+        "70000000",
+        "60000000",
+        "50000000",
+        "40000000",
+        "30000000",
+        "20000000",
+        "10000000",
+        "0"
+      ]
+    },
+    {
+      "n": 11,
+      "contribution": "10000000",
+      "bond": "19000000",
+      "pot": "110000000",
+      "maxExposure": "100000000",
+      "coveragePct": 19.0,
+      "missedCovered": 1,
+      "tier": "Light",
+      "exposureByRound": [
+        "100000000",
+        "90000000",
+        "80000000",
+        "70000000",
+        "60000000",
+        "50000000",
+        "40000000",
+        "30000000",
+        "20000000",
+        "10000000",
+        "0"
+      ]
+    },
+    {
+      "n": 11,
+      "contribution": "10000000",
+      "bond": "50000000",
+      "pot": "110000000",
+      "maxExposure": "100000000",
+      "coveragePct": 50.0,
+      "missedCovered": 5,
+      "tier": "Strong",
+      "exposureByRound": [
+        "100000000",
+        "90000000",
+        "80000000",
+        "70000000",
+        "60000000",
+        "50000000",
+        "40000000",
+        "30000000",
+        "20000000",
+        "10000000",
+        "0"
+      ]
+    },
+    {
+      "n": 11,
+      "contribution": "10000000",
+      "bond": "49000000",
+      "pot": "110000000",
+      "maxExposure": "100000000",
+      "coveragePct": 49.0,
+      "missedCovered": 4,
+      "tier": "Moderate",
+      "exposureByRound": [
+        "100000000",
+        "90000000",
+        "80000000",
+        "70000000",
+        "60000000",
+        "50000000",
+        "40000000",
+        "30000000",
+        "20000000",
+        "10000000",
+        "0"
+      ]
+    },
+    {
+      "n": 32,
+      "contribution": "100000000",
+      "bond": "3100000000",
+      "pot": "3200000000",
+      "maxExposure": "3100000000",
+      "coveragePct": 100.0,
+      "missedCovered": 31,
+      "tier": "Strong",
+      "exposureByRound": [
+        "3100000000",
+        "3000000000",
+        "2900000000",
+        "2800000000",
+        "2700000000",
+        "2600000000",
+        "2500000000",
+        "2400000000",
+        "2300000000",
+        "2200000000",
+        "2100000000",
+        "2000000000",
+        "1900000000",
+        "1800000000",
+        "1700000000",
+        "1600000000",
+        "1500000000",
+        "1400000000",
+        "1300000000",
+        "1200000000",
+        "1100000000",
+        "1000000000",
+        "900000000",
+        "800000000",
+        "700000000",
+        "600000000",
+        "500000000",
+        "400000000",
+        "300000000",
+        "200000000",
+        "100000000",
+        "0"
+      ]
+    }
+  ],
+  "accountSizes": {
+    "Circle": 232,
+    "Member": 95,
+    "Round": 182,
+    "Invite": 81,
+    "Vault": 165
+  },
+  "rentLamports": {
+    "Circle": 2505600,
+    "Member": 1552080,
+    "Round": 2157600,
+    "Invite": 1454640,
+    "Vault": 2039280
+  }
+}
