@@ -4,7 +4,7 @@
   "packageManager": "pnpm@12.5.1",
   "engines": { "node": ">=22" },
   "scripts": {
-    "build:programs": "anchor build && anchor build --no-idl -- --features demo && cp target/deploy/equbchain.so target/deploy/equbchain-demo.so",
+    "build:programs": "anchor build --no-idl -- --features demo && cp target/deploy/equbchain.so target/deploy/equbchain-demo.so && anchor build",
     "sync:idl": "node scripts/sync-idl.mjs",
     "check:idl": "node scripts/check-idl.mjs",
     "smoke:devnet": "pnpm -C app exec tsx ../scripts/smoke-devnet.ts",
