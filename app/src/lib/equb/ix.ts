@@ -1,0 +1,37 @@
+import { sha256 } from '@noble/hashes/sha256';
+import { ASSOCIATED_TOKEN_PROGRAM_ID, getAssociatedTokenAddressSync, TOKEN_PROGRAM_ID } from '@solana/spl-token';
+import { PublicKey, SYSVAR_SLOT_HASHES_PUBKEY, SystemProgram, TransactionInstruction } from '@solana/web3.js';
+import { INSTRUCTIONS, PROGRAM_ID } from './constants';
+import { findCirclePda, findInvitePda, findMemberPda, findRoundPda, findVaultPda } from './pda';
+import type { CircleView, DrawMode, JoinMode } from './types';
+
+type Meta = { pubkey: PublicKey; isSigner: boolean; isWritable: boolean };
+const disc = (name: string) => sha256(new TextEncoder().encode(`global:${name}`)).slice(0, 8);
+const u8 = (n: number) => Buffer.from([n & 0xff]);
+const u32 = (n: number) => { const b = Buffer.alloc(4); b.writeUInt32LE(n); return b; };
+const u64 = (n: bigint) => { const b = Buffer.alloc(8); b.writeBigUInt64LE(n); return b; };
+const pub = (p: PublicKey) => p.toBuffer();
+const argEnum = (value: string, values: readonly string[]) => values.indexOf(value);
+const ix = (name: string, data: Buffer, keys: Meta[], programId = PROGRAM_ID!): TransactionInstruction => { if (!programId) throw new Error('program id is required'); return new TransactionInstruction({ programId, keys, data: Buffer.concat([disc(name), data]) }); };
+const w = (pubkey: PublicKey, isSigner = false): Meta => ({ pubkey, isSigner, isWritable: true });
+const r = (pubkey: PublicKey, isSigner = false): Meta => ({ pubkey, isSigner, isWritable: false });
+const token = (wallet: PublicKey, mint: PublicKey) => getAssociatedTokenAddressSync(mint, wallet, false, TOKEN_PROGRAM_ID, ASSOCIATED_TOKEN_PROGRAM_ID);
+
+export function createCircleIx(p: { organizer: PublicKey; circleId: bigint; mint: PublicKey; maxMembers: number; contribution: bigint; bond: bigint; periodSecs: number; graceSecs: number; drawMode: DrawMode; joinMode: JoinMode; metadataHash: Uint8Array }, programId = PROGRAM_ID!): TransactionInstruction {
+  const [circle] = findCirclePda(p.organizer, p.circleId, programId); const [vault] = findVaultPda(circle, programId);
+  return ix('create_circle', Buffer.concat([u64(p.circleId), u8(p.maxMembers), u64(p.contribution), u64(p.bond), u32(p.periodSecs), u32(p.graceSecs), u8(argEnum(p.drawMode, ['Lottery','Rotation'])), u8(argEnum(p.joinMode, ['Open','InviteOnly'])), Buffer.from(p.metadataHash)]), [w(p.organizer, true), w(circle), w(vault), r(p.mint), r(TOKEN_PROGRAM_ID), r(SystemProgram.programId)], programId);
+}
+export function createInviteIx(p: { organizer: PublicKey; circle: PublicKey; invitee: PublicKey }, programId = PROGRAM_ID!): TransactionInstruction { const [invite] = findInvitePda(p.circle, p.invitee, programId); return ix('create_invite', pub(p.invitee), [w(p.organizer, true), w(p.circle), w(invite), r(SystemProgram.programId)], programId); }
+export function joinCircleIx(p: { wallet: PublicKey; circle: CircleView; useInvite: boolean }, programId = PROGRAM_ID!): TransactionInstruction { const [member] = findMemberPda(p.circle.pda, p.wallet, programId); const [vault] = findVaultPda(p.circle.pda, programId); const [invite] = findInvitePda(p.circle.pda, p.wallet, programId); const ata = token(p.wallet, p.circle.mint); return ix('join_circle', Buffer.alloc(0), [w(p.wallet, true), w(p.circle.pda), w(member), w(ata), w(vault), r(p.circle.mint), ...(p.useInvite ? [w(invite)] : [r(PublicKey.default)]), r(TOKEN_PROGRAM_ID), r(SystemProgram.programId)], programId); }
+export function leaveCircleIx(p: { wallet: PublicKey; circle: CircleView }, programId = PROGRAM_ID!): TransactionInstruction { const [member] = findMemberPda(p.circle.pda, p.wallet, programId); const [vault] = findVaultPda(p.circle.pda, programId); return ix('leave_circle', Buffer.alloc(0), [w(p.wallet, true), w(p.circle.pda), w(member), w(token(p.wallet, p.circle.mint)), w(vault), r(p.circle.mint), r(TOKEN_PROGRAM_ID)], programId); }
+export function cancelCircleIx(p: { organizer: PublicKey; circle: PublicKey }, programId = PROGRAM_ID!): TransactionInstruction { return ix('cancel_circle', Buffer.alloc(0), [r(p.organizer, true), w(p.circle)], programId); }
+export function activateCircleIx(p: { payer: PublicKey; circle: CircleView }, programId = PROGRAM_ID!): TransactionInstruction { const [round] = findRoundPda(p.circle.pda, 1, programId); return ix('activate_circle', Buffer.alloc(0), [w(p.payer, true), w(p.circle.pda), w(round), r(SystemProgram.programId)], programId); }
+export function contributeIx(p: { wallet: PublicKey; circle: CircleView }, programId = PROGRAM_ID!): TransactionInstruction { const [round] = findRoundPda(p.circle.pda, p.circle.currentRound, programId); const [member] = findMemberPda(p.circle.pda, p.wallet, programId); const [vault] = findVaultPda(p.circle.pda, programId); return ix('contribute', Buffer.alloc(0), [w(p.wallet, true), w(p.circle.pda), w(round), w(member), w(token(p.wallet, p.circle.mint)), w(vault), r(p.circle.mint), r(TOKEN_PROGRAM_ID)], programId); }
+export function coverMissedIx(p: { caller: PublicKey; circle: CircleView; targetWallet: PublicKey }, programId = PROGRAM_ID!): TransactionInstruction { const [round] = findRoundPda(p.circle.pda, p.circle.currentRound, programId); const [member] = findMemberPda(p.circle.pda, p.targetWallet, programId); return ix('cover_missed', Buffer.alloc(0), [r(p.caller, true), w(p.circle.pda), w(round), w(member)], programId); }
+export function requestDrawIx(p: { caller: PublicKey; circle: CircleView }, programId = PROGRAM_ID!): TransactionInstruction { const [round] = findRoundPda(p.circle.pda, p.circle.currentRound, programId); return ix('request_draw', Buffer.alloc(0), [r(p.caller, true), w(p.circle.pda), w(round)], programId); }
+export function settleDrawIx(p: { caller: PublicKey; circle: CircleView }, programId = PROGRAM_ID!): TransactionInstruction { const [round] = findRoundPda(p.circle.pda, p.circle.currentRound, programId); return ix('settle_draw', Buffer.alloc(0), [r(p.caller, true), w(p.circle.pda), w(round), r(SYSVAR_SLOT_HASHES_PUBKEY)], programId); }
+export function payoutIx(p: { caller: PublicKey; circle: CircleView; winnerWallet: PublicKey; destination?: PublicKey }, programId = PROGRAM_ID!): TransactionInstruction { const [round] = findRoundPda(p.circle.pda, p.circle.currentRound, programId); const [member] = findMemberPda(p.circle.pda, p.winnerWallet, programId); const [vault] = findVaultPda(p.circle.pda, programId); return ix('payout', Buffer.alloc(0), [r(p.caller, true), w(p.circle.pda), w(round), w(member), w(vault), w(p.destination ?? token(p.winnerWallet, p.circle.mint)), r(p.circle.mint), r(TOKEN_PROGRAM_ID)], programId); }
+export function openNextRoundIx(p: { payer: PublicKey; circle: CircleView }, programId = PROGRAM_ID!): TransactionInstruction { const [prev] = findRoundPda(p.circle.pda, p.circle.currentRound, programId); const [next] = findRoundPda(p.circle.pda, p.circle.currentRound + 1, programId); return ix('open_next_round', Buffer.alloc(0), [w(p.payer, true), w(p.circle.pda), w(prev), w(next), r(SystemProgram.programId)], programId); }
+export function claimBondIx(p: { wallet: PublicKey; circle: CircleView }, programId = PROGRAM_ID!): TransactionInstruction { const [member] = findMemberPda(p.circle.pda, p.wallet, programId); const [vault] = findVaultPda(p.circle.pda, programId); return ix('claim_bond', Buffer.alloc(0), [w(p.wallet, true), w(p.circle.pda), w(member), w(token(p.wallet, p.circle.mint)), w(vault), r(p.circle.mint), r(TOKEN_PROGRAM_ID)], programId); }
+export { INSTRUCTIONS };
+
